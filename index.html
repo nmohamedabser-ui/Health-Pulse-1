@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="HealthPulse: AI-Based Symptom Assessment and Community Health Trend Monitoring. A research prototype for preliminary decision support.">
+  <title>HealthPulse — AI-Based Symptom Assessment & Community Health Trend Monitoring</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Ambient background glow effects -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Top System Prototype Banner -->
+  <aside class="prototype-top-bar" aria-label="Prototype Notice">
+    <div class="container prototype-bar-content">
+      <span class="prototype-badge">RESEARCH PROTOTYPE</span>
+      <span class="prototype-msg">Demonstration system for academic research. Uses synthetic sample data. Not for
+        clinical diagnosis.</span>
+    </div>
+  </aside>
+
+  <!-- Navigation -->
+  <header class="navbar-wrapper">
+    <nav class="navbar container" aria-label="Main Navigation">
+      <a href="#home" class="brand-logo" id="brand-logo" onclick="switchTab('home')">
+        <div class="logo-icon-wrapper">
+          <svg class="pulse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span>Health<span class="highlight">Pulse</span></span>
+        </div>
+      </a>
+
+      <div class="nav-links" id="main-nav-links">
+        <a href="#home" class="nav-link active" data-target="home" onclick="switchTab('home')">Home</a>
+        <a href="#assessment" class="nav-link" data-target="assessment" onclick="switchTab('assessment')">Symptom
+          Assessment</a>
+        <a href="#trends" class="nav-link" data-target="trends" onclick="switchTab('trends')">Community Trends</a>
+        <a href="#community-data" class="nav-link" data-target="community-data"
+          onclick="switchTab('community-data')">Anonymous Data</a>
+        <a href="#unusual-increase" class="nav-link" data-target="unusual-increase"
+          onclick="switchTab('unusual-increase')">Unusual Increase</a>
+        <a href="#health-worker" class="nav-link" data-target="health-worker"
+          onclick="switchTab('health-worker')">Health Worker</a>
+        <a href="#about" class="nav-link" data-target="about" onclick="switchTab('about')">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-sm btn-voice" id="top-voice-btn" onclick="openVoiceModal()"
+          title="Open Voice Assistance Prototype">
+          <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" x2="12" y1="19" y2="22" />
+          </svg>
+          <span>Voice Help</span>
+        </button>
+
+        <button class="btn btn-sm btn-outline" id="nav-asha-btn" onclick="openAshaModal()">
+          <svg class="nav-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>ASHA Login</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Multi-View SPA Container -->
+  <main id="app-main-content">
+
+    <!-- ==========================================================
+         VIEW 1: HOME PAGE
+         ========================================================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Main Hero Section -->
+      <div class="hero-section container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="badge-pill">
+              <span class="badge-dot"></span>
+              <span>Healthcare Decision-Support Prototype</span>
+            </div>
+
+            <h1 class="hero-title">
+              Health<span class="gradient-text">Pulse</span>
+            </h1>
+
+            <p class="hero-subtitle-lead">
+              AI-Based Symptom Assessment and Community Health Trend Monitoring
+            </p>
+
+            <p class="hero-description">
+              HealthPulse provides preliminary symptom assessment and helps authorized health workers observe anonymous
+              community-level health trends. Designed as a decision-support aid for villagers, ASHA workers, and Primary
+              Health Centers.
+            </p>
+
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg pulse-glow" id="hero-start-assessment-btn"
+                onclick="switchTab('assessment')">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+                <span>Start Health Assessment</span>
+              </button>
+
+              <button class="btn btn-secondary btn-lg" id="explore-trends-btn" onclick="switchTab('trends')">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <span>View Community Trends</span>
+              </button>
+
+              <button class="btn btn-outline-cyan btn-lg" id="hero-dashboard-btn" onclick="switchTab('health-worker')">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M9 21V9" />
+                </svg>
+                <span>Health Worker Dashboard</span>
+              </button>
+            </div>
+
+            <!-- Positioning Notice -->
+            <div class="positioning-alert">
+              <div class="alert-icon">ℹ️</div>
+              <div class="alert-text">
+                <strong>Important Positioning:</strong> HealthPulse is a complementary decision-support prototype. It
+                does not replace certified doctors or national telemedicine platforms like eSanjeevani.
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right: Health Assessment Preview Panel -->
+          <div class="hero-visual">
+            <div class="glass-card hero-dashboard-card">
+              <div class="card-header-bar">
+                <div class="status-badge-clean">
+                  <span class="pulse-dot"></span>
+                  <span>HEALTH ASSESSMENT PREVIEW</span>
+                </div>
+                <span class="sample-badge">SAMPLE PROTOTYPE</span>
+              </div>
+
+              <!-- Proposed Workflow Steps Visualizer -->
+              <div class="workflow-preview-box">
+                <div class="workflow-step-pill">
+                  <span class="w-num">1</span>
+                  <span>Symptom-based assessment</span>
+                </div>
+                <div class="workflow-arrow">↓</div>
+                <div class="workflow-step-pill">
+                  <span class="w-num">2</span>
+                  <span>Possible condition category</span>
+                </div>
+                <div class="workflow-arrow">↓</div>
+                <div class="workflow-step-pill highlight-pill">
+                  <span class="w-num">3</span>
+                  <span>Urgency level</span>
+                </div>
+                <div class="workflow-arrow">↓</div>
+                <div class="workflow-step-pill">
+                  <span class="w-num">4</span>
+                  <span>Community health trend monitoring</span>
+                </div>
+              </div>
+
+              <!-- Quick Demo Scenario Box -->
+              <div class="hero-demo-box">
+                <div class="demo-box-header">
+                  <span class="demo-tag">Sample Assessment Scenario</span>
+                </div>
+                <div class="demo-content">
+                  <div class="demo-row">
+                    <span class="demo-label">Sample Symptoms:</span>
+                    <span class="demo-val">Fever + Cough</span>
+                  </div>
+                  <div class="demo-row">
+                    <span class="demo-label">Possible Category:</span>
+                    <span class="demo-val text-cyan">Respiratory Infection Category</span>
+                  </div>
+                  <div class="demo-row">
+                    <span class="demo-label">Urgency Level:</span>
+                    <span class="urgency-badge-sm badge-moderate">Moderate</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- General Disclaimer -->
+              <div class="hero-card-disclaimer">
+                ⚠️ This prototype provides preliminary decision support and does not provide a medical diagnosis.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Platform Pillars Strip -->
+      <div class="container pillars-summary-section">
+        <div class="section-header text-center">
+          <div class="badge-pill">Core Architecture</div>
+          <h2 class="section-title">Designed for Rural Health Support</h2>
+          <p class="section-subtitle">A multi-stakeholder decision support pipeline connecting villagers, health
+            workers, and PHCs.</p>
+        </div>
+
+        <div class="flow-steps-grid">
+          <div class="flow-card glass-card">
+            <div class="flow-step-num">Step 1</div>
+            <h4 class="flow-card-title">Villager & ASHA Entry</h4>
+            <p class="flow-card-desc">Symptom details gathered via self-service or guided entry by community ASHA
+              workers with voice support.</p>
+          </div>
+          <div class="flow-card glass-card">
+            <div class="flow-step-num">Step 2</div>
+            <h4 class="flow-card-title">Preliminary Assessment</h4>
+            <p class="flow-card-desc">Rule-based preliminary categorization with categorized urgency levels (Low,
+              Moderate, Prompt Attention).</p>
+          </div>
+          <div class="flow-card glass-card">
+            <div class="flow-step-num">Step 3</div>
+            <h4 class="flow-card-title">Aggregated Trends</h4>
+            <p class="flow-card-desc">Anonymous symptom counts aggregated by village to monitor potential unusual
+              increases over time.</p>
+          </div>
+          <div class="flow-card glass-card">
+            <div class="flow-step-num">Step 4</div>
+            <h4 class="flow-card-title">PHC Review & Action</h4>
+            <p class="flow-card-desc">Primary Health Centers review anomalous trends to plan community health visits or
+              medical consultations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         VIEW 2: SYMPTOM ASSESSMENT PAGE (Fig. 2 & Fig. 3)
+         ========================================================== -->
+    <section id="view-assessment" class="page-view">
+      <div class="container section-padding">
+        <div class="assessment-container glass-card">
+          <div class="assessment-header">
+            <div class="badge-pill">Interactive Assessment Form</div>
+            <h2 class="section-title">Symptom Assessment</h2>
+            <p class="section-subtitle">
+              Enter symptoms to receive a preliminary health assessment.
+            </p>
+          </div>
+
+          <!-- Basic Non-Identifying Demographic Inputs -->
+          <div class="assessment-form-section">
+            <h3 class="form-section-title">1. Basic Information (Non-Identifying)</h3>
+            <div class="form-grid-3">
+              <div class="form-field">
+                <label for="assess-age-group" class="field-label">Age Group</label>
+                <select id="assess-age-group" class="form-select">
+                  <option value="Child">Child</option>
+                  <option value="Adult" selected>Adult</option>
+                  <option value="Older Adult">Older Adult</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="assess-gender" class="field-label">Gender</label>
+                <select id="assess-gender" class="form-select">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Prefer not to say" selected>Prefer not to say</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="assess-village" class="field-label">Village / Area</label>
+                <select id="assess-village" class="form-select">
+                  <option value="Example Village" selected>Example Village</option>
+                  <option value="KARE Area">KARE Area</option>
+                  <option value="Rural Zone A">Rural Zone A</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selectable Symptoms Cards / Buttons -->
+          <div class="assessment-form-section">
+            <div class="symptom-section-header">
+              <div>
+                <h3 class="form-section-title">2. Select Reported Symptoms</h3>
+                <p class="field-hint">Tap on each symptom that applies to this preliminary evaluation.</p>
+              </div>
+
+              <!-- Voice Assistance Action Button -->
+              <button type="button" class="btn btn-voice-secondary" onclick="openVoiceModal()"
+                id="assessment-voice-btn">
+                <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+                <span>Use Voice Assistance</span>
+              </button>
+            </div>
+
+            <!-- Symptom Grid with 10 required items -->
+            <div class="symptom-cards-grid" id="symptomSelectorGrid">
+              <button type="button" class="symptom-card" data-symptom="Fever">
+                <span class="symptom-icon">🌡️</span>
+                <span class="symptom-name">Fever</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Cough">
+                <span class="symptom-icon">😷</span>
+                <span class="symptom-name">Cough</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Headache">
+                <span class="symptom-icon">🤕</span>
+                <span class="symptom-name">Headache</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Body Pain">
+                <span class="symptom-icon">🦴</span>
+                <span class="symptom-name">Body Pain</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Sore Throat">
+                <span class="symptom-icon">🧣</span>
+                <span class="symptom-name">Sore Throat</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Vomiting">
+                <span class="symptom-icon">🤢</span>
+                <span class="symptom-name">Vomiting</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Diarrhea">
+                <span class="symptom-icon">💧</span>
+                <span class="symptom-name">Diarrhea</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Fatigue">
+                <span class="symptom-icon">🥱</span>
+                <span class="symptom-name">Fatigue</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Breathing Difficulty">
+                <span class="symptom-icon">🫁</span>
+                <span class="symptom-name">Breathing Difficulty</span>
+                <span class="card-check">✓</span>
+              </button>
+
+              <button type="button" class="symptom-card" data-symptom="Cold/Runny Nose">
+                <span class="symptom-icon">🤧</span>
+                <span class="symptom-name">Cold/Runny Nose</span>
+                <span class="card-check">✓</span>
+              </button>
+            </div>
+
+            <!-- Selected Symptoms Summary Pill Tray -->
+            <div class="selected-summary-tray">
+              <span class="summary-label">Selected (<span id="selectedCount">0</span>):</span>
+              <div class="selected-pills-list" id="selectedPillsList">
+                <span class="no-selection-hint">No symptoms selected yet. Tap above or use voice input.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analyze Action Button -->
+          <div class="assessment-actions">
+            <button type="button" class="btn btn-primary btn-lg pulse-glow" id="analyzeSymptomsBtn"
+              onclick="runPreliminaryAssessment()">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span>Analyze Symptoms</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetAssessmentForm()">Clear Selection</button>
+          </div>
+
+          <div class="form-disclaimer-note">
+            ⚠️ <strong>Disclaimer:</strong> This is a preliminary decision-support assessment for research demonstration
+            and not a medical diagnosis.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         VIEW 3: ASSESSMENT RESULT SECTION (Fig. 4 & Fig. 5)
+         ========================================================== -->
+    <section id="view-result" class="page-view">
+      <div class="container section-padding">
+        <div class="result-wrapper glass-card">
+
+          <div class="result-card-header">
+            <div class="badge-pill">Prototype Decision Support</div>
+            <h2 class="section-title">Preliminary Assessment</h2>
+            <p class="section-subtitle">Evaluated by HealthPulse Prototype Assessment Logic</p>
+          </div>
+
+          <!-- Main Result Showcase Grid -->
+          <div class="result-details-grid">
+
+            <!-- Possible Condition Box -->
+            <div class="result-block block-condition">
+              <span class="block-label">Possible Condition Category</span>
+              <h3 class="condition-category-title" id="resConditionCategory">Common Cold / Mild Respiratory Condition
+              </h3>
+              <p class="condition-explanation" id="resConditionDetails">
+                Reported symptoms are consistent with mild upper respiratory patterns.
+              </p>
+            </div>
+
+            <!-- Urgency Level Box (Fig. 5) -->
+            <div class="result-block block-urgency" id="resUrgencyBlock">
+              <span class="block-label">Urgency Level</span>
+              <div class="urgency-display-wrapper">
+                <span class="urgency-main-badge" id="resUrgencyBadge">Low</span>
+                <p class="urgency-instruction" id="resUrgencyAdvice">
+                  Consider routine medical consultation if symptoms persist or worsen.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Symptoms Considered Section -->
+          <div class="result-info-box">
+            <h4 class="info-box-title">Symptoms Considered</h4>
+            <div class="result-symptom-tags" id="resSymptomsTags">
+              <span class="tag-item">Fever</span>
+              <span class="tag-item">Cough</span>
+            </div>
+          </div>
+
+          <!-- Demographic Context -->
+          <div class="result-demographic-strip">
+            <div class="demo-item">
+              <span class="demo-lbl">Age Group:</span>
+              <span class="demo-txt" id="resAgeGroup">Adult</span>
+            </div>
+            <div class="demo-item">
+              <span class="demo-lbl">Gender:</span>
+              <span class="demo-txt" id="resGender">Prefer not to say</span>
+            </div>
+            <div class="demo-item">
+              <span class="demo-lbl">Area:</span>
+              <span class="demo-txt" id="resVillage">Example Village</span>
+            </div>
+          </div>
+
+          <!-- Recommended Next Step -->
+          <div class="result-next-steps-card">
+            <div class="next-step-icon">📋</div>
+            <div class="next-step-content">
+              <h4>Recommended Next Step</h4>
+              <p id="resNextStepText">
+                Consult a certified local health worker, visit your nearest Primary Health Center (PHC), or access
+                eSanjeevani telemedicine for physician consultation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Mandatory Disclaimer Notice -->
+          <div class="result-disclaimer-box">
+            <div class="disclaimer-icon">⚠️</div>
+            <p><strong>Research Notice & Medical Disclaimer:</strong> This is a preliminary assessment and not a medical
+              diagnosis. Never ignore professional medical advice or delay seeking care based on this prototype.</p>
+          </div>
+
+          <!-- Result Navigation Buttons -->
+          <div class="result-nav-buttons">
+            <button class="btn btn-secondary" onclick="switchTab('assessment')">
+              <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Back to Assessment</span>
+            </button>
+
+            <button class="btn btn-secondary" onclick="switchTab('trends')">
+              <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              <span>View Community Trends</span>
+            </button>
+
+            <button class="btn btn-primary" onclick="switchTab('health-worker')">
+              <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="18" height="18" x="3" y="3" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M9 21V9" />
+              </svg>
+              <span>Health Worker Dashboard</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         VIEW 4: ANONYMOUS COMMUNITY DATA (Fig. 6)
+         ========================================================== -->
+    <section id="view-community-data" class="page-view">
+      <div class="container section-padding">
+        <div class="glass-card page-card">
+
+          <div class="section-header">
+            <div class="badge-pill">Privacy-Preserving Architecture</div>
+            <h2 class="section-title">Anonymous Community Health Data</h2>
+            <p class="section-subtitle">
+              Demonstrates how symptom information is aggregated for community monitoring without storing any personal
+              identifiers.
+            </p>
+          </div>
+
+          <!-- Privacy Architecture Explanation Box -->
+          <div class="privacy-explanation-banner">
+            <div class="privacy-icon">🛡️</div>
+            <div>
+              <h4 class="privacy-title">Strict Anonymization & Aggregation</h4>
+              <p class="privacy-text">
+                No names, phone numbers, Aadhaar numbers, residential addresses, or patient identifiers are ever
+                collected or stored. Individual assessments are grouped into anonymous counts by village and period to
+                protect community privacy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Filter & Sample Data Table -->
+          <div class="table-container-card">
+            <div class="table-top-bar">
+              <span class="table-caption-tag">SAMPLE DATA — Aggregated Weekly Records</span>
+              <div class="table-filter-group">
+                <label for="dataVillageFilter" class="filter-label">Filter Area:</label>
+                <select id="dataVillageFilter" class="form-select-sm" onchange="filterCommunityTable()">
+                  <option value="ALL">All Monitored Areas</option>
+                  <option value="Example Village" selected>Example Village</option>
+                  <option value="Rural Zone A">Rural Zone A</option>
+                  <option value="KARE Area">KARE Area</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="data-table-wrapper">
+              <table class="data-table" id="communityDataTable">
+                <thead>
+                  <tr>
+                    <th>Area</th>
+                    <th>Reported Symptom</th>
+                    <th>Aggregated Reports</th>
+                    <th>Reporting Period</th>
+                    <th>Data Type</th>
+                  </tr>
+                </thead>
+                <tbody id="communityDataTbody">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footnote">
+              * Note: Only anonymous and aggregated symptom information is used for community trend visualization in
+              this prototype.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         VIEW 5: COMMUNITY HEALTH TREND DASHBOARD (Fig. 7)
+         ========================================================== -->
+    <section id="view-trends" class="page-view">
+      <div class="container section-padding">
+        <div class="glass-card page-card">
+
+          <div class="dashboard-header-bar">
+            <div>
+              <div class="badge-pill">Epidemiological Observation</div>
+              <h2 class="section-title">Community Health Trend Monitoring</h2>
+              <p class="section-subtitle">
+                Visualizing aggregated symptom reports across rural clusters (Sample Data).
+              </p>
+            </div>
+
+            <!-- Controls: Area & Period Selectors -->
+            <div class="dashboard-controls">
+              <div class="control-unit">
+                <label for="trendAreaSelect" class="control-lbl">Select Area:</label>
+                <select id="trendAreaSelect" class="form-select" onchange="updateTrendDashboard()">
+                  <option value="Example Village" selected>Example Village</option>
+                  <option value="Rural Zone A">Rural Zone A</option>
+                  <option value="KARE Area">KARE Area</option>
+                </select>
+              </div>
+
+              <div class="control-unit">
+                <label for="trendPeriodSelect" class="control-lbl">Time Period:</label>
+                <select id="trendPeriodSelect" class="form-select" onchange="updateTrendDashboard()">
+                  <option value="Week 4 (Current)" selected>Week 4 (Current)</option>
+                  <option value="Week 3">Week 3</option>
+                  <option value="Week 2">Week 2</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Metric Cards -->
+          <div class="summary-cards-grid">
+            <div class="summary-card">
+              <span class="sum-card-label">Total Reports</span>
+              <span class="sum-card-val" id="sumTotalReports">53</span>
+              <span class="sum-card-sub">Reported symptoms this period</span>
+            </div>
+
+            <div class="summary-card">
+              <span class="sum-card-label">Most Reported Symptom</span>
+              <span class="sum-card-val text-amber" id="sumMostReported">Fever (18)</span>
+              <span class="sum-card-sub">34% of aggregated reports</span>
+            </div>
+
+            <div class="summary-card">
+              <span class="sum-card-label">Areas Monitored</span>
+              <span class="sum-card-val text-cyan">3 Villages</span>
+              <span class="sum-card-sub">Active community coverage</span>
+            </div>
+
+            <div class="summary-card">
+              <span class="sum-card-label">Trends Requiring Review</span>
+              <span class="sum-card-val text-red" id="sumAlertsCount">2 Alerts</span>
+              <span class="sum-card-sub">Unusual increase detected</span>
+            </div>
+          </div>
+
+          <!-- Interactive Charts Grid -->
+          <div class="charts-double-grid">
+
+            <!-- Chart 1: Bar Chart of Symptoms -->
+            <div class="chart-box glass-card">
+              <div class="chart-header">
+                <div>
+                  <h4 class="chart-title">Symptom Distribution</h4>
+                  <span class="chart-sub">Aggregated reported symptoms for selected area (Sample Data)</span>
+                </div>
+                <span class="sample-tag">Bar Chart</span>
+              </div>
+              <div class="canvas-container">
+                <canvas id="barChartCanvas" width="500" height="260"></canvas>
+              </div>
+              <div class="chart-legend" id="barChartLegend">
+                <!-- Dynamically filled -->
+              </div>
+            </div>
+
+            <!-- Chart 2: Line Chart of Weekly Trajectory -->
+            <div class="chart-box glass-card">
+              <div class="chart-header">
+                <div>
+                  <h4 class="chart-title">Weekly Symptom Trajectory (Fever)</h4>
+                  <span class="chart-sub">Comparing 4-week trend (Sample Data: 4 → 5 → 6 → 18)</span>
+                </div>
+                <span class="sample-tag">Line Chart</span>
+              </div>
+              <div class="canvas-container">
+                <canvas id="lineChartCanvas" width="500" height="260"></canvas>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot dot-cyan"></span> Weekly Reported Fever Trend</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Navigation to Unusual Increase & Dashboard -->
+          <div class="section-quick-cta">
+            <button class="btn btn-secondary" onclick="switchTab('unusual-increase')">
+              <span>View Unusual Increase Detection & Alerts</span>
+              <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button class="btn btn-primary" onclick="switchTab('health-worker')">
+              <span>Open PHC / Health Worker Dashboard</span>
+              <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         VIEW 6: UNUSUAL SYMPTOM INCREASE (Fig. 8)
+         ========================================================== -->
+    <section id="view-unusual-increase" class="page-view">
+      <div class="container section-padding">
+        <div class="glass-card page-card">
+
+          <div class="section-header">
+            <div class="badge-pill badge-warning-pill">Early Surveillance Signal</div>
+            <h2 class="section-title">Unusual Symptom Increase</h2>
+            <p class="section-subtitle">
+              Statistical detection of unusual changes in reported symptom frequency to guide health staff review.
+            </p>
+          </div>
+
+          <!-- Alert Card 1: Fever Increase (Primary Example) -->
+          <div class="alert-card-panel glass-card border-amber">
+            <div class="alert-card-top">
+              <div class="alert-badge-group">
+                <span class="badge-increase">Unusual increase detected</span>
+                <span class="area-pill">Area: Example Village</span>
+              </div>
+              <span class="time-stamp-tag">Period: Week 3 vs Week 4</span>
+            </div>
+
+            <div class="alert-main-content">
+              <h3 class="alert-statement">
+                Fever reports increased from 5 to 18 in the selected period.
+              </h3>
+              <p class="alert-context">
+                Baseline reports for Fever in Example Village averaged 5 reports in the previous period and surged to 18
+                reports this week (+260% increase).
+              </p>
+            </div>
+
+            <!-- Visual Comparison Bars -->
+            <div class="comparison-visual">
+              <div class="comp-col">
+                <span class="comp-label">Previous Period (Week 3)</span>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill fill-base" style="width: 28%;"></div>
+                </div>
+                <span class="comp-num">5 Reports</span>
+              </div>
+
+              <div class="comp-arrow">➔</div>
+
+              <div class="comp-col">
+                <span class="comp-label">Current Period (Week 4)</span>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill fill-surge" style="width: 100%;"></div>
+                </div>
+                <span class="comp-num text-amber">18 Reports (+260%)</span>
+              </div>
+            </div>
+
+            <div class="alert-action-strip">
+              <div class="action-tag">
+                <span class="action-dot"></span>
+                <strong>PHC review recommended</strong>
+              </div>
+              <button class="btn btn-sm btn-primary" onclick="openReviewModal('Fever', 'Example Village', 5, 18)">
+                Review & Log PHC Action
+              </button>
+            </div>
+          </div>
+
+          <!-- Alert Card 2: Cough Increase (Secondary Example) -->
+          <div class="alert-card-panel glass-card border-blue">
+            <div class="alert-card-top">
+              <div class="alert-badge-group">
+                <span class="badge-increase badge-blue">Trend requiring review</span>
+                <span class="area-pill">Area: Example Village</span>
+              </div>
+              <span class="time-stamp-tag">Period: Week 3 vs Week 4</span>
+            </div>
+
+            <div class="alert-main-content">
+              <h3 class="alert-statement">
+                Cough reports increased from 7 to 12 in the selected period.
+              </h3>
+              <p class="alert-context">
+                Cough reports observed an increase from 7 to 12 reports in Example Village (+71% change), indicating a
+                potential seasonal or respiratory cluster.
+              </p>
+            </div>
+
+            <!-- Visual Comparison Bars -->
+            <div class="comparison-visual">
+              <div class="comp-col">
+                <span class="comp-label">Previous Period (Week 3)</span>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill fill-base" style="width: 58%;"></div>
+                </div>
+                <span class="comp-num">7 Reports</span>
+              </div>
+
+              <div class="comp-arrow">➔</div>
+
+              <div class="comp-col">
+                <span class="comp-label">Current Period (Week 4)</span>
+                <div class="comp-bar-track">
+                  <div class="comp-bar-fill fill-blue" style="width: 100%;"></div>
+                </div>
+                <span class="comp-num text-cyan">12 Reports (+71%)</span>
+              </div>
+            </div>
+
+            <div class="alert-action-strip">
+              <div class="action-tag">
+                <span class="action-dot dot-blue"></span>
+                <strong>Review Recommended</strong>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="openReviewModal('Cough', 'Example Village', 7, 12)">
+                Review & Log PHC Action
+              </button>
+            </div>
+          </div>
+
+          <!-- Important Research Integrity Note -->
+          <div class="research-integrity-box">
+            <div class="integrity-icon">ℹ️</div>
+            <p>
+              <strong>Surveillance Methodology Note:</strong> This alert indicates an unusual change in reported
+              symptoms and requires verification by authorized health staff. It does NOT indicate a confirmed outbreak
+              or epidemic diagnosis.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         VIEW 7: PHC / HEALTH WORKER DASHBOARD (Fig. 9)
+         ========================================================== -->
+    <section id="view-health-worker" class="page-view">
+      <div class="container section-padding">
+        <div class="glass-card page-card">
+
+          <div class="dashboard-top-row">
+            <div>
+              <div class="badge-pill">Health Administration Portal</div>
+              <h2 class="section-title">PHC / Health Worker Dashboard</h2>
+              <p class="section-subtitle">
+                Authorized decision-support interface for Primary Health Center staff and local ASHA supervisors.
+              </p>
+            </div>
+
+            <div class="selected-area-badge">
+              <span class="badge-label">Selected Area:</span>
+              <span class="badge-val">Example Village</span>
+            </div>
+          </div>
+
+          <!-- 4 Dashboard Quadrants -->
+          <div class="phc-dashboard-grid">
+
+            <!-- Section A: Recent Assessments -->
+            <div class="dashboard-quadrant glass-card">
+              <div class="quadrant-header">
+                <h4 class="quadrant-title">A. Recent Assessments</h4>
+                <span class="quadrant-badge">Total: 32</span>
+              </div>
+
+              <div class="urgency-breakdown-list">
+                <div class="breakdown-row">
+                  <span class="urgency-pill pill-low">Low Urgency</span>
+                  <div class="progress-track">
+                    <div class="progress-fill fill-green" style="width: 56%;"></div>
+                  </div>
+                  <span class="breakdown-count">18</span>
+                </div>
+
+                <div class="breakdown-row">
+                  <span class="urgency-pill pill-moderate">Moderate Urgency</span>
+                  <div class="progress-track">
+                    <div class="progress-fill fill-amber" style="width: 31%;"></div>
+                  </div>
+                  <span class="breakdown-count">10</span>
+                </div>
+
+                <div class="breakdown-row">
+                  <span class="urgency-pill pill-high">High Urgency</span>
+                  <div class="progress-track">
+                    <div class="progress-fill fill-red" style="width: 13%;"></div>
+                  </div>
+                  <span class="breakdown-count">4</span>
+                </div>
+              </div>
+
+              <button class="btn btn-sm btn-outline-cyan w-full" onclick="openAssessmentSummaryModal()">
+                View Assessment Summary
+              </button>
+            </div>
+
+            <!-- Section B: Community Trends Summary -->
+            <div class="dashboard-quadrant glass-card">
+              <div class="quadrant-header">
+                <h4 class="quadrant-title">B. Community Trends</h4>
+                <span class="quadrant-badge">Current Week</span>
+              </div>
+
+              <div class="symptom-ranking-list">
+                <div class="ranking-item">
+                  <span class="rank-name">1. Fever</span>
+                  <strong class="rank-count text-amber">18 reports</strong>
+                </div>
+                <div class="ranking-item">
+                  <span class="rank-name">2. Cough</span>
+                  <strong class="rank-count text-cyan">12 reports</strong>
+                </div>
+                <div class="ranking-item">
+                  <span class="rank-name">3. Headache</span>
+                  <strong class="rank-count">9 reports</strong>
+                </div>
+                <div class="ranking-item">
+                  <span class="rank-name">4. Body Pain</span>
+                  <strong class="rank-count">8 reports</strong>
+                </div>
+                <div class="ranking-item">
+                  <span class="rank-name">5. Diarrhea</span>
+                  <strong class="rank-count">6 reports</strong>
+                </div>
+              </div>
+
+              <button class="btn btn-sm btn-outline-cyan w-full" onclick="switchTab('trends')">
+                Open Full Charts
+              </button>
+            </div>
+
+            <!-- Section C: Unusual Increases -->
+            <div class="dashboard-quadrant glass-card">
+              <div class="quadrant-header">
+                <h4 class="quadrant-title">C. Unusual Increases</h4>
+                <span class="quadrant-badge badge-red">Active Alert</span>
+              </div>
+
+              <div class="quadrant-alert-box">
+                <div class="q-alert-top">
+                  <strong>Fever: 5 ➔ 18 Reports</strong>
+                  <span class="status-tag tag-review">Review Recommended</span>
+                </div>
+                <p class="q-alert-desc">
+                  Significant upward trajectory detected in Example Village over 7 days.
+                </p>
+              </div>
+
+              <div class="quadrant-alert-box secondary">
+                <div class="q-alert-top">
+                  <strong>Cough: 7 ➔ 12 Reports</strong>
+                  <span class="status-tag tag-review">Review Recommended</span>
+                </div>
+                <p class="q-alert-desc">
+                  Secondary rise observed. Monitor respiratory patterns.
+                </p>
+              </div>
+
+              <button class="btn btn-sm btn-primary w-full"
+                onclick="openReviewModal('Fever', 'Example Village', 5, 18)">
+                Review Trend
+              </button>
+            </div>
+
+            <!-- Section D: Areas Monitored -->
+            <div class="dashboard-quadrant glass-card">
+              <div class="quadrant-header">
+                <h4 class="quadrant-title">D. Areas Monitored</h4>
+                <span class="quadrant-badge">3 Rural Zones</span>
+              </div>
+
+              <div class="monitored-areas-list">
+                <div class="area-item-card active-area">
+                  <div class="area-info">
+                    <strong>Example Village</strong>
+                    <span>53 total symptom entries</span>
+                  </div>
+                  <span class="area-status-dot dot-amber" title="Alert active"></span>
+                </div>
+
+                <div class="area-item-card">
+                  <div class="area-info">
+                    <strong>Rural Zone A</strong>
+                    <span>26 total symptom entries</span>
+                  </div>
+                  <span class="area-status-dot dot-green" title="Normal variation"></span>
+                </div>
+
+                <div class="area-item-card">
+                  <div class="area-info">
+                    <strong>KARE Area</strong>
+                    <span>19 total symptom entries</span>
+                  </div>
+                  <span class="area-status-dot dot-green" title="Normal variation"></span>
+                </div>
+              </div>
+
+              <button class="btn btn-sm btn-outline-cyan w-full" onclick="openAshaModal()">
+                Launch Health Worker / ASHA Mode
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Bottom Operational Note -->
+          <div class="dashboard-footer-note">
+            ⚠️ <strong>Operational Notice:</strong> The dashboard supports health-worker review and does not replace
+            professional medical decision-making.
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================
+         VIEW 8: ABOUT & PLATFORM PILLARS (Section 10)
+         ========================================================== -->
+    <section id="view-about" class="page-view">
+      <div class="container section-padding">
+        <div class="glass-card page-card">
+
+          <div class="section-header text-center">
+            <div class="badge-pill">Project Architecture</div>
+            <h2 class="section-title">About HealthPulse</h2>
+            <p class="section-subtitle">
+              HealthPulse: AI-Based Symptom Assessment and Community Health Trend Monitoring
+            </p>
+          </div>
+
+          <!-- Mission & Positioning -->
+          <div class="about-lead-box">
+            <h3 class="about-lead-title">Complementary Healthcare Decision Support</h3>
+            <p class="about-lead-text">
+              HealthPulse is a research-oriented digital health prototype designed to assist rural and underserved
+              populations. In many rural communities, access to immediate clinical care is limited by distance and lack
+              of primary triage. HealthPulse addresses this by enabling ASHA and local health workers to enter reported
+              symptoms and generate preliminary urgency categories while aggregating non-identifying health signals to
+              alert Primary Health Centers (PHCs) of potential health shifts.
+            </p>
+          </div>
+
+          <!-- The 6 Platform Pillars -->
+          <h3 class="pillars-main-heading">The Six Core Pillars</h3>
+          <div class="pillars-full-grid">
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-number">01</div>
+              <h4 class="pillar-title">Preliminary Symptom Assessment</h4>
+              <p class="pillar-desc">
+                Structured non-clinical evaluation that maps user-reported symptoms into possible condition categories
+                without making unverified medical diagnoses.
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-number">02</div>
+              <h4 class="pillar-title">Urgency-Level Support</h4>
+              <p class="pillar-desc">
+                Triage guidance classifying situations into Low, Moderate, or High urgency (e.g. Prompt medical
+                attention recommended for breathing issues).
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-number">03</div>
+              <h4 class="pillar-title">Anonymous Community Health Trends</h4>
+              <p class="pillar-desc">
+                Privacy-preserving ingestion pipeline aggregating symptom counts by geographic village without
+                collecting personally identifiable information.
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-number">04</div>
+              <h4 class="pillar-title">Unusual Symptom Increase Detection</h4>
+              <p class="pillar-desc">
+                Statistical monitoring to detect unusual spikes in specific symptoms (such as fever surging from 5 to 18
+                reports) for health staff verification.
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-number">05</div>
+              <h4 class="pillar-title">Health Worker / PHC Dashboard</h4>
+              <p class="pillar-desc">
+                Specialized visual console for ASHA workers and PHC medical officers to review local community health
+                trends and coordinate field inquiries.
+              </p>
+            </div>
+
+            <div class="pillar-card glass-card">
+              <div class="pillar-number">06</div>
+              <h4 class="pillar-title">Accessibility through Voice Assistance</h4>
+              <p class="pillar-desc">
+                Frontend voice interaction prototype designed to overcome typing and literacy barriers for rural
+                villagers and elderly individuals.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Clarification Banner -->
+          <div class="positioning-disclaimer-card">
+            <h4>Important Research & Medical Integrity Statement</h4>
+            <p>
+              HealthPulse is strictly a decision-support prototype. It does not replace certified medical practitioners,
+              formal diagnostic laboratories, or government telemedicine initiatives such as eSanjeevani. All data
+              presented throughout this interface represents synthetic sample scenarios.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================
+       MODAL 1: AI VOICE ASSISTANCE PROTOTYPE (Fig. 10)
+       ========================================================== -->
+  <div class="modal-overlay" id="voiceModal" aria-hidden="true" role="dialog" aria-labelledby="voiceModalTitle">
+    <div class="modal-container glass-card" style="max-width: 540px;">
+
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-icon-badge icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="voiceModalTitle" class="modal-title">AI Voice Assistance</h3>
+            <p class="modal-subtitle">Voice input prototype for accessible symptom entry</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeVoiceModal()" aria-label="Close voice modal">&times;</button>
+      </div>
+
+      <div class="modal-body text-center">
+        <p class="voice-purpose-text">
+          Allows symptoms to be spoken naturally in regional languages, reducing typing barriers for rural villagers.
+        </p>
+
+        <!-- Big Animated Interactive Mic Button -->
+        <div class="voice-mic-container">
+          <button type="button" class="voice-big-mic-btn" id="voiceBigMicBtn" onclick="simulateVoiceRecording()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
+            </svg>
+          </button>
+          <span class="mic-status-label" id="micStatusLabel">Tap to speak</span>
+        </div>
+
+        <!-- Simulated Voice Sound Waves -->
+        <div class="sound-wave-bars" id="soundWaveBars">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Voice Prompt & Recognition Display -->
+        <div class="voice-recognized-box">
+          <span class="box-small-label">Spoken Symptom Example:</span>
+          <p class="recognized-speech-text" id="voiceRecognizedText">
+            "Example: I have fever and cough."
+          </p>
+        </div>
+
+        <!-- Prototype status notice -->
+        <div class="voice-prototype-notice">
+          <small>ℹ️ Voice input prototype — microphone integration can be connected in the future.</small>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeVoiceModal()">Cancel</button>
+        <button class="btn btn-primary" id="applyVoiceBtn" onclick="applyVoiceSymptoms()">
+          Apply Voice Symptoms to Assessment
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==========================================================
+       MODAL 2: HEALTH WORKER / ASHA MODE (Section 8)
+       ========================================================== -->
+  <div class="modal-overlay" id="ashaModal" aria-hidden="true" role="dialog" aria-labelledby="ashaModalTitle">
+    <div class="modal-container glass-card" style="max-width: 620px;">
+
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-icon-badge icon-teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="ashaModalTitle" class="modal-title">Health Worker Mode</h3>
+            <p class="modal-subtitle">ASHA / Community Health Worker Assisted Entry</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeAshaModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="asha-intro-text">
+          HealthPulse can be used with the support of local health workers such as ASHA workers. The health worker can
+          enter symptoms on behalf of a villager who may have difficulty using a digital application.
+        </div>
+
+        <!-- Login Step (if not logged in) -->
+        <div id="ashaLoginStep" class="asha-substep">
+          <h4 class="form-section-title">Health Worker Login</h4>
+          <form onsubmit="handleAshaLogin(event)">
+            <div class="form-field">
+              <label for="ashaWorkerId" class="field-label">Worker ID</label>
+              <input type="text" id="ashaWorkerId" class="form-input" value="ASHA-7042" required>
+            </div>
+
+            <div class="form-field">
+              <label for="ashaPassword" class="field-label">Password</label>
+              <input type="password" id="ashaPassword" class="form-input" value="demo1234" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" style="margin-top: 0.75rem;">
+              Login to Health Worker Portal
+            </button>
+          </form>
+        </div>
+
+        <!-- Case Entry Form (Post-Login Step) -->
+        <div id="ashaCaseEntryStep" class="asha-substep" style="display: none;">
+          <div class="asha-worker-logged-badge">
+            <span>Logged in as: <strong>ASHA-7042 (Supervisor)</strong></span>
+            <button class="btn-text-link" onclick="logoutAsha()">Logout</button>
+          </div>
+
+          <h4 class="form-section-title" style="margin-top: 1rem;">Enter Patient/Case Information (Non-Identifying)</h4>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="ashaCaseId" class="field-label">Anonymous Case ID</label>
+              <input type="text" id="ashaCaseId" class="form-input" value="HP-CASE-9842" readonly>
+            </div>
+
+            <div class="form-field">
+              <label for="ashaCaseDate" class="field-label">Date</label>
+              <input type="text" id="ashaCaseDate" class="form-input" value="Today (Auto-filled)" readonly>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field">
+              <label for="ashaVillageSelect" class="field-label">Select Village</label>
+              <select id="ashaVillageSelect" class="form-select">
+                <option value="Example Village" selected>Example Village</option>
+                <option value="Rural Zone A">Rural Zone A</option>
+                <option value="KARE Area">KARE Area</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="ashaAgeGroup" class="field-label">Age Group</label>
+              <select id="ashaAgeGroup" class="form-select">
+                <option value="Child">Child</option>
+                <option value="Adult" selected>Adult</option>
+                <option value="Older Adult">Older Adult</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="ashaGender" class="field-label">Gender</label>
+              <select id="ashaGender" class="form-select">
+                <option value="Male">Male</option>
+                <option value="Female" selected>Female</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Non-identifying privacy reminder -->
+          <div class="non-pii-reminder">
+            🛡️ Notice: No patient names, phone numbers, or residential addresses are collected.
+          </div>
+
+          <!-- Quick Symptoms for Health Worker -->
+          <label class="field-label" style="margin-top: 1rem;">Observed Symptoms:</label>
+          <div class="symptom-tag-checklist" id="ashaSymptomTags">
+            <label class="tag-checkbox"><input type="checkbox" value="Fever" checked> <span>Fever</span></label>
+            <label class="tag-checkbox"><input type="checkbox" value="Cough" checked> <span>Cough</span></label>
+            <label class="tag-checkbox"><input type="checkbox" value="Headache"> <span>Headache</span></label>
+            <label class="tag-checkbox"><input type="checkbox" value="Body Pain"> <span>Body Pain</span></label>
+            <label class="tag-checkbox"><input type="checkbox" value="Sore Throat"> <span>Sore Throat</span></label>
+            <label class="tag-checkbox"><input type="checkbox" value="Vomiting"> <span>Vomiting</span></label>
+            <label class="tag-checkbox"><input type="checkbox" value="Diarrhea"> <span>Diarrhea</span></label>
+            <label class="tag-checkbox"><input type="checkbox" value="Breathing Difficulty"> <span>Breathing
+                Difficulty</span></label>
+          </div>
+
+          <button type="button" class="btn btn-primary w-full" style="margin-top: 1.25rem;" onclick="submitAshaCase()">
+            Analyze Symptoms (Generate Assessment)
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==========================================================
+       MODAL 3: PHC TREND REVIEW / LOGGING MODAL
+       ========================================================== -->
+  <div class="modal-overlay" id="reviewModal" aria-hidden="true" role="dialog" aria-labelledby="reviewModalTitle">
+    <div class="modal-container glass-card" style="max-width: 520px;">
+
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-icon-badge icon-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="reviewModalTitle" class="modal-title">PHC Trend Review</h3>
+            <p class="modal-subtitle">Log supervisory assessment notes</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeReviewModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="review-details-box">
+          <p><strong>Symptom:</strong> <span id="revModalSymptom">Fever</span></p>
+          <p><strong>Area:</strong> <span id="revModalArea">Example Village</span></p>
+          <p><strong>Increase:</strong> <span id="revModalChange">5 reports ➔ 18 reports</span></p>
+          <p><strong>Status:</strong> <span class="status-tag tag-review">Review Recommended</span></p>
+        </div>
+
+        <div class="form-field" style="margin-top: 1rem;">
+          <label for="revActionType" class="field-label">Recommended PHC Response Action:</label>
+          <select id="revActionType" class="form-select">
+            <option value="asha_field_visit" selected>Deploy ASHA Field Verification</option>
+            <option value="water_testing">Conduct Local Water Quality Testing</option>
+            <option value="telemedicine_camp">Schedule eSanjeevani Telemedicine Support</option>
+            <option value="routine_surveillance">Continue Routine Observation</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="revOfficerNotes" class="field-label">Medical Officer Notes (Optional):</label>
+          <textarea id="revOfficerNotes" class="form-input" rows="3"
+            placeholder="Enter clinical observation or community notes..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeReviewModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveReviewAction()">Save Review Log</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==========================================================
+       MODAL 4: ASSESSMENT SUMMARY MODAL
+       ========================================================== -->
+  <div class="modal-overlay" id="summaryModal" aria-hidden="true" role="dialog">
+    <div class="modal-container glass-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Weekly Assessment Summary</h3>
+        <button class="modal-close-btn" onclick="closeSummaryModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+          Aggregated breakdown of recent preliminary assessments in <strong>Example Village</strong> (Synthetic Sample
+          Data):
+        </p>
+        <ul class="summary-breakdown-bullets">
+          <li><strong>Total Assessments Logged:</strong> 32 cases</li>
+          <li><strong>Low Urgency (Routine):</strong> 18 cases (56%)</li>
+          <li><strong>Moderate Urgency:</strong> 10 cases (31%)</li>
+          <li><strong>High Urgency (Prompt Attention):</strong> 4 cases (13%)</li>
+          <li><strong>Top Symptoms Logged:</strong> Fever (18), Cough (12), Headache (9)</li>
+        </ul>
+        <div class="footnote-box" style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+          All records strictly aggregated without personally identifiable information.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary w-full" onclick="closeSummaryModal()">Close Summary</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <div class="logo-icon-wrapper">
+            <svg class="pulse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <span class="brand-text">Health<span class="highlight">Pulse</span></span>
+        </div>
+        <p class="footer-tagline">
+          HealthPulse: AI-Based Symptom Assessment and Community Health Trend Monitoring. A research prototype for rural
+          health decision support.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <span class="footer-heading">Prototype Views</span>
+          <a href="#assessment" onclick="switchTab('assessment')">Symptom Assessment</a>
+          <a href="#trends" onclick="switchTab('trends')">Community Trends</a>
+          <a href="#community-data" onclick="switchTab('community-data')">Anonymous Data</a>
+          <a href="#unusual-increase" onclick="switchTab('unusual-increase')">Unusual Increase</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-heading">Health Administration</span>
+          <a href="#health-worker" onclick="switchTab('health-worker')">PHC Dashboard</a>
+          <a href="#about" onclick="switchTab('about')">About & Pillars</a>
+          <a href="javascript:void(0)" onclick="openAshaModal()">ASHA / Health Worker Mode</a>
+          <a href="javascript:void(0)" onclick="openVoiceModal()">Voice Assistance Prototype</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <p>© 2026 HealthPulse Research Prototype. Synthetic Sample Data Demonstration.</p>
+      <p class="disclaimer-text">
+        Disclaimer: HealthPulse is a preliminary decision-support prototype. It does not provide medical diagnoses and
+        is not a substitute for certified healthcare professionals or telemedicine services like eSanjeevani.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
